@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+@layer base{
+/* فونت سفارشی Open Sans */
+.open-sans {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+.fredoka{
+  font-family: "Fredoka", sans-serif;
+  font-optical-sizing: auto;
+  font-weight:weight;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+@font-face {
+  font-family:"fredoka" ;
+  src: url("../public/font/FredokaOne-Regular.ttf") format("ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family:"fredoka-ding" ;
+  src: url("../public/font/Fredoka\ dingbats.ttf") format("ttf");
+  font-display: swap;
+}
+}
+@theme{
+  --color-orange-custom:#FE6244;
+  --font-fredoka:"fredoka";
+  --font-fradoka-ding:"fredoka-ding";
+}
+
+@layer utilities {
+  .bg-home {
+    background: linear-gradient(rgba(0,0,0,0.6) 33.85%), url("/public/images/Banner/Banner.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position:top center;
+    height: 70vh; /* موبایل */
+  }
+
+  @media (min-width: 768px) {
+    .bg-home {
+      height: 90vh; /* تبلت و دسکتاپ */
+    }
+  }
+  .orange-gradiant{
+    background: linear-gradient(90deg, #FF7A00 0%, #FFB347 100%);
+  }
+  .bg-login-home-mobile{
+   background: #fff;
+   
+  }
+  @media screen and (min-width:768px){
+    .bg-login-home{
+    background-image: url("/public/images/logos/delivery-man2.jpg");
+    height: 100vh;
+    background-size: cover;
+    background-repeat: no-repeat;
+   
+  }
+  }
+}
+@layer components{
+  .box-hover-visibel{
+    @apply visible opacity-100 transition-all ease-in duration-75
+  }
+}
+@custom-variant child (& > *)
